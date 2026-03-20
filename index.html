@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etno Grill — Website Design Concepts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      padding: 64px 24px 48px;
+      border-bottom: 1px solid #222;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://www.etnogrill.com/cevapi%20background.webp') center/cover no-repeat;
+      opacity: 0.08;
+      z-index: 0;
+    }
+
+    header > * { position: relative; z-index: 1; }
+
+    header img.logo {
+      height: 72px;
+      margin-bottom: 24px;
+      filter: brightness(1.1);
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 48px);
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    header p.subtitle {
+      color: #888;
+      font-size: 16px;
+      font-weight: 300;
+      max-width: 520px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .badge span { color: #4ade80; font-size: 10px; }
+
+    /* GRID */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    /* CARD */
+    .card {
+      background: #141414;
+      border: 1px solid #222;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #444;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .card-thumb {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-thumb img {
+      transform: scale(1.05);
+    }
+
+    .card-thumb .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.85) 100%);
+    }
+
+    .card-thumb .design-number {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(0,0,0,0.7);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .card-thumb .style-pill {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .style-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-body {
+      padding: 20px 24px 24px;
+    }
+
+    .card-body p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: #1e1e1e;
+      border: 1px solid #2a2a2a;
+      color: #888;
+    }
+
+    .view-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e1e1e;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #ccc;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .card:hover .view-btn {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+
+    .view-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 48px 24px;
+      border-top: 1px solid #1a1a1a;
+      color: #444;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    footer a { color: #666; text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      header { padding: 48px 20px 36px; }
+      main { padding: 40px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img class="logo" src="https://www.etnogrill.com/logo3.webp" alt="Etno Grill" />
+    <h1>Website Design Concepts</h1>
+    <p class="subtitle">5 unique redesign proposals for Etno Grill — Authentic Bosnian Grill, Jacksonville FL. Each design uses real photos and content from the current site.</p>
+    <div class="badge">
+      <span>●</span> 5 concepts ready to preview
+    </div>
+  </header>
+
+  <main>
+    <p class="section-label">Choose a direction</p>
+
+    <div class="grid">
+
+      <!-- Design 1 -->
+      <a class="card" href="design_1_bold_street.html" target="_blank">
+        <div class="card-thumb">
+          <img src="https://www.etnogrill.com/Cevapi.webp" alt="Bold Street Food" />
+          <div class="overlay"></div>
+          <div class="design-number">CONCEPT 01</div>
+          <div class="style-pill">
+            <div class="dot" style="background:#ff4500;"></div>
+            <span class="style-name">Bold Street Food</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Dark, high-contrast, and gritty. Built for a food truck that owns the street. Fire orange accents, condensed typography, and raw energy.</p>
+          <div class="tags">
+            <span class="tag">Dark theme</span>
+            <span class="tag">Neon orange</span>
+            <span class="tag">Oswald font</span>
+            <span class="tag">Urban</span>
+          </div>
+          <div class="view-btn">
+            Open Concept 01
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <!-- Design 2 -->
+      <a class="card" href="design_2_clean_modern.html" target="_blank">
+        <div class="card-thumb">
+          <img src="https://www.etnogrill.com/cedvapi2.webp" alt="Clean Modern" />
+          <div class="overlay"></div>
+          <div class="design-number">CONCEPT 02</div>
+          <div class="style-pill">
+            <div class="dot" style="background:#2d5016;"></div>
+            <span class="style-name">Clean Modern</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>White space, elegant photography, and refined typography. Upscale feel that elevates the food. Think high-end dining — food truck edition.</p>
+          <div class="tags">
+            <span class="tag">White/cream</span>
+            <span class="tag">Deep green</span>
+            <span class="tag">Playfair Display</span>
+            <span class="tag">Minimal</span>
+          </div>
+          <div class="view-btn">
+            Open Concept 02
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <!-- Design 3 -->
+      <a class="card" href="design_3_rustic_balkan.html" target="_blank">
+        <div class="card-thumb">
+          <img src="https://www.etnogrill.com/foodtruck.webp" alt="Rustic Balkan" />
+          <div class="overlay"></div>
+          <div class="design-number">CONCEPT 03</div>
+          <div class="style-pill">
+            <div class="dot" style="background:#c1440e;"></div>
+            <span class="style-name">Rustic Balkan Heritage</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Warm terracotta, parchment textures, and old-world charm. Celebrates the Bosnian roots of the brand with a handcrafted, heritage aesthetic.</p>
+          <div class="tags">
+            <span class="tag">Terracotta</span>
+            <span class="tag">Earth tones</span>
+            <span class="tag">Cinzel font</span>
+            <span class="tag">Heritage</span>
+          </div>
+          <div class="view-btn">
+            Open Concept 03
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <!-- Design 4 -->
+      <a class="card" href="design_4_vibrant_festival.html" target="_blank">
+        <div class="card-thumb">
+          <img src="https://www.etnogrill.com/sis-cevap.webp" alt="Vibrant Festival" />
+          <div class="overlay"></div>
+          <div class="design-number">CONCEPT 04</div>
+          <div class="style-pill">
+            <div class="dot" style="background:#FFD700;"></div>
+            <span class="style-name">Vibrant Festival</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Bold color blocks, playful layouts, and festive energy. Loud, fun, and impossible to scroll past. Built to stop thumbs and start cravings.</p>
+          <div class="tags">
+            <span class="tag">Red/yellow</span>
+            <span class="tag">Comic-book cards</span>
+            <span class="tag">Pacifico font</span>
+            <span class="tag">Festive</span>
+          </div>
+          <div class="view-btn">
+            Open Concept 04
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <!-- Design 5 -->
+      <a class="card" href="design_5_photo_grid.html" target="_blank">
+        <div class="card-thumb">
+          <img src="https://www.etnogrill.com/burger.webp" alt="Photo Grid" />
+          <div class="overlay"></div>
+          <div class="design-number">CONCEPT 05</div>
+          <div class="style-pill">
+            <div class="dot" style="background:#ef4444;"></div>
+            <span class="style-name">Mobile-First Photo Grid</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>App-like, photo-forward, and built for phones first. Instagram grid layout, snap-scroll menu cards, and a bottom nav bar. Modern and frictionless.</p>
+          <div class="tags">
+            <span class="tag">Dark/app feel</span>
+            <span class="tag">Photo grid</span>
+            <span class="tag">DM Sans</span>
+            <span class="tag">Mobile-first</span>
+          </div>
+          <div class="view-btn">
+            Open Concept 05
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>Etno Grill · 5050 Sunbeam Rd, Jacksonville, FL 32257</p>
+    <p style="margin-top:8px;"><a href="tel:+19044421304">(904) 442-1304</a> · <a href="mailto:etnogrilljax@gmail.com">etnogrilljax@gmail.com</a></p>
+    <p style="margin-top:16px; font-size:11px; color:#333;">Design concepts — for client review only</p>
+  </footer>
+
+</body>
+</html>

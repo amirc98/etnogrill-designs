@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etno Grill — Authentic Bosnian Grill | Jacksonville, FL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:      #f5ebe0;
+      --parchment:  #e8d5b7;
+      --tan:        #d4a96a;
+      --terracotta: #c1440e;
+      --rust:       #9b3a0e;
+      --brown:      #5c3d1e;
+      --dark:       #2e1a0e;
+      --warm-white: #fdf6ee;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Text', Georgia, serif;
+      background-color: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── TEXTURE OVERLAY UTILITY ─── */
+    .parchment-bg {
+      background-color: var(--parchment);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23e8d5b7'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%23dfc9a5' opacity='0.4'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23dfc9a5' opacity='0.4'/%3E%3C/svg%3E");
+    }
+
+    /* ─── DECORATIVE DIVIDER ─── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 0 auto 2.5rem;
+      max-width: 500px;
+      justify-content: center;
+    }
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--tan));
+    }
+    .divider::after {
+      background: linear-gradient(to left, transparent, var(--tan));
+    }
+    .divider-icon {
+      color: var(--terracotta);
+      font-size: 1.2rem;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .section-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      display: block;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--brown);
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+    .section-subtitle {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.2rem;
+      color: var(--brown);
+      text-align: center;
+      font-style: italic;
+      margin-bottom: 2.5rem;
+      opacity: 0.8;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: var(--dark);
+      border-bottom: 3px solid var(--terracotta);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      height: 44px;
+      width: auto;
+      filter: brightness(1.1);
+    }
+    .nav-logo-text {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--parchment);
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+    }
+    .nav-logo-text span {
+      display: block;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--tan);
+      font-weight: 400;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--parchment);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--tan); }
+    .nav-cta {
+      background: var(--terracotta);
+      color: var(--warm-white) !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--rust) !important; color: var(--warm-white) !important; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--parchment);
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      background: var(--dark);
+      padding: 1rem 1.5rem 1.5rem;
+      border-bottom: 2px solid var(--terracotta);
+    }
+    .mobile-menu a {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--parchment);
+      text-decoration: none;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu.open { display: block; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      max-height: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://www.etnogrill.com/Cevapi.webp');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.04);
+      transition: transform 8s ease-out;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(46,26,14,0.82) 0%,
+        rgba(92,61,30,0.6) 50%,
+        rgba(46,26,14,0.75) 100%
+      );
+    }
+    /* Worn border frame on hero */
+    .hero-overlay::after {
+      content: '';
+      position: absolute;
+      inset: 20px;
+      border: 1px solid rgba(212,169,106,0.3);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      text-align: center;
+      padding: 2rem;
+      max-width: 760px;
+    }
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--tan);
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      color: var(--warm-white);
+      line-height: 0.95;
+      margin-bottom: 0.8rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+    .hero-title em {
+      display: block;
+      font-size: 0.32em;
+      letter-spacing: 0.35em;
+      font-style: normal;
+      color: var(--tan);
+      font-weight: 400;
+      margin-top: 0.5rem;
+    }
+    .hero-tagline {
+      font-family: 'Crimson Text', serif;
+      font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+      font-style: italic;
+      color: rgba(245,235,224,0.9);
+      margin: 1.2rem auto;
+      max-width: 480px;
+      line-height: 1.5;
+    }
+    .hero-rule {
+      width: 80px;
+      height: 2px;
+      background: var(--terracotta);
+      margin: 1.5rem auto;
+    }
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .hero-badge {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--parchment);
+      opacity: 0.85;
+    }
+    .hero-badge-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--terracotta);
+    }
+    .hero-btn {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2.5rem;
+      border: 2px solid var(--tan);
+      color: var(--tan);
+      transition: all 0.3s;
+      position: relative;
+    }
+    .hero-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--terracotta);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+      z-index: -1;
+    }
+    .hero-btn:hover {
+      border-color: var(--terracotta);
+      color: var(--warm-white);
+    }
+    .hero-btn:hover::before { transform: scaleX(1); }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.3s;
+    }
+    .hero-scroll:hover { opacity: 1; }
+    .hero-scroll span {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--parchment);
+    }
+    .scroll-arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 1px solid var(--tan);
+      border-bottom: 1px solid var(--tan);
+      transform: rotate(45deg);
+      animation: bounce 1.6s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50% { transform: rotate(45deg) translateY(5px); }
+    }
+
+    /* ─── INTRO STRIP ─── */
+    .intro-strip {
+      background: var(--dark);
+      padding: 1.2rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .intro-strip-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--parchment);
+      opacity: 0.85;
+    }
+    .intro-strip-item svg { color: var(--terracotta); flex-shrink: 0; }
+
+    /* ─── MENU ─── */
+    #menu {
+      padding: 6rem 1.5rem;
+      background: var(--warm-white);
+      position: relative;
+    }
+    #menu::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--terracotta), var(--tan), var(--terracotta));
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .menu-card {
+      background: var(--cream);
+      border: 1px solid rgba(212,169,106,0.4);
+      border-top: 3px solid var(--terracotta);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(46,26,14,0.15);
+    }
+    .menu-card-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .menu-card:hover .menu-card-img { transform: scale(1.04); }
+    .menu-card-img-wrap {
+      overflow: hidden;
+      position: relative;
+    }
+    .menu-card-badge {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      background: var(--terracotta);
+      color: var(--warm-white);
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+    }
+    .menu-card-body {
+      padding: 1.5rem;
+    }
+    .menu-card-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 0.5rem;
+    }
+    .menu-card-desc {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.05rem;
+      color: var(--dark);
+      line-height: 1.6;
+      opacity: 0.85;
+    }
+    /* Free items row */
+    .menu-free {
+      max-width: 1100px;
+      margin: 3rem auto 0;
+      background: linear-gradient(135deg, var(--brown), var(--dark));
+      padding: 2.5rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-free::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image: repeating-linear-gradient(45deg, var(--tan) 0, var(--tan) 1px, transparent 0, transparent 50%);
+      background-size: 8px 8px;
+    }
+    .menu-free-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--tan);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .menu-free-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--warm-white);
+      line-height: 1.2;
+    }
+    .menu-free-desc {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: rgba(253,246,238,0.75);
+      margin-top: 0.5rem;
+    }
+    .menu-free-imgs {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .menu-free-img {
+      width: 130px;
+      height: 100px;
+      object-fit: cover;
+      border: 2px solid rgba(212,169,106,0.4);
+    }
+    .menu-free-text { flex: 1; min-width: 220px; position: relative; }
+
+    /* ─── ABOUT ─── */
+    #about {
+      padding: 6rem 1.5rem;
+      background: var(--cream);
+    }
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-images {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+    .about-img-main {
+      grid-column: 1 / -1;
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border: 3px solid var(--parchment);
+      outline: 1px solid var(--tan);
+      outline-offset: -8px;
+    }
+    .about-img-sub {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border: 3px solid var(--parchment);
+    }
+    .about-img-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--terracotta);
+      color: var(--warm-white);
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.1rem;
+      text-align: center;
+      line-height: 1.6;
+    }
+    .about-img-badge strong {
+      display: block;
+      font-size: 1.8rem;
+      letter-spacing: 0;
+      line-height: 1;
+      margin-bottom: 0.15rem;
+    }
+    .about-text .section-title { text-align: left; }
+    .about-text .section-label { text-align: left; }
+    .about-text .divider { justify-content: flex-start; margin-left: 0; }
+    .about-text .divider::after { display: none; }
+    .about-text .divider::before { max-width: 60px; flex: none; }
+    .about-body {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+    .about-body em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+    .about-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .about-stat {
+      border-left: 3px solid var(--terracotta);
+      padding-left: 1rem;
+    }
+    .about-stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1;
+    }
+    .about-stat-label {
+      font-family: 'Crimson Text', serif;
+      font-size: 0.95rem;
+      color: var(--dark);
+      opacity: 0.7;
+      font-style: italic;
+    }
+
+    /* ─── TRUCK GALLERY STRIP ─── */
+    .truck-strip {
+      background: var(--dark);
+      overflow: hidden;
+      height: 380px;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+    }
+    .truck-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+      transition: opacity 0.3s;
+    }
+    .truck-strip img:hover { opacity: 1; }
+    .truck-strip-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(46,26,14,0.3) 0%, transparent 40%, transparent 60%, rgba(46,26,14,0.3) 100%);
+      pointer-events: none;
+    }
+
+    /* ─── HOW TO ORDER ─── */
+    #order {
+      padding: 6rem 1.5rem;
+      background: var(--parchment);
+      position: relative;
+    }
+    #order::before, #order::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 4px;
+      background: repeating-linear-gradient(90deg, var(--terracotta) 0, var(--terracotta) 20px, transparent 20px, transparent 30px);
+    }
+    #order::before { top: 0; }
+    #order::after { bottom: 0; }
+    .order-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .order-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .order-step {
+      text-align: center;
+      position: relative;
+      padding: 2.5rem 1.5rem;
+      background: var(--warm-white);
+      border-bottom: 3px solid var(--terracotta);
+    }
+    .order-step::after {
+      content: '→';
+      position: absolute;
+      right: -1.3rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.4rem;
+      color: var(--tan);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .order-step:last-child::after { display: none; }
+    .order-step-num {
+      font-family: 'Cinzel', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--terracotta);
+      line-height: 1;
+      margin-bottom: 1rem;
+      opacity: 0.2;
+    }
+    .order-step-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .order-step-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 0.6rem;
+    }
+    .order-step-desc {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.05rem;
+      color: var(--dark);
+      line-height: 1.6;
+      font-style: italic;
+      opacity: 0.8;
+    }
+    .order-cta {
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 2.5rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .order-cta-text {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--parchment);
+      line-height: 1.4;
+    }
+    .order-cta-text span {
+      display: block;
+      font-family: 'Crimson Text', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--tan);
+      margin-top: 0.3rem;
+    }
+    .order-phone-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--terracotta);
+      color: var(--warm-white);
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .order-phone-btn:hover { background: var(--rust); }
+    .order-phone-btn svg { flex-shrink: 0; }
+
+    /* ─── REVIEWS ─── */
+    #reviews {
+      padding: 6rem 1.5rem;
+      background: var(--warm-white);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .review-card {
+      background: var(--cream);
+      border: 1px solid rgba(212,169,106,0.35);
+      padding: 2rem;
+      position: relative;
+    }
+    .review-card::before {
+      content: '\201C';
+      position: absolute;
+      top: -0.6rem;
+      left: 1.5rem;
+      font-family: 'Cinzel', serif;
+      font-size: 5rem;
+      color: var(--terracotta);
+      line-height: 1;
+      opacity: 0.25;
+    }
+    .review-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1rem;
+    }
+    .review-stars span { color: var(--terracotta); font-size: 1rem; }
+    .review-body {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: var(--dark);
+      font-style: italic;
+      margin-bottom: 1.2rem;
+    }
+    .review-author {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--brown);
+      font-weight: 600;
+    }
+    .review-rule {
+      width: 30px;
+      height: 2px;
+      background: var(--terracotta);
+      margin-bottom: 0.7rem;
+    }
+    /* Cevapi accent image in reviews */
+    .reviews-accent {
+      max-width: 1100px;
+      margin: 3rem auto 0;
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+    }
+    .reviews-accent img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
+    }
+    .reviews-accent-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(46,26,14,0.8) 0%, rgba(46,26,14,0.2) 60%, transparent 100%);
+      display: flex;
+      align-items: center;
+      padding: 3rem;
+    }
+    .reviews-accent-quote {
+      max-width: 420px;
+    }
+    .reviews-accent-quote p {
+      font-family: 'Crimson Text', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      font-style: italic;
+      color: var(--parchment);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+    .reviews-accent-quote cite {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--tan);
+      font-style: normal;
+    }
+
+    /* ─── LOCATION / HOURS ─── */
+    #location {
+      padding: 6rem 1.5rem;
+      background: var(--cream);
+    }
+    .location-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+    }
+    .hours-table tr {
+      border-bottom: 1px solid rgba(212,169,106,0.3);
+    }
+    .hours-table td {
+      padding: 0.8rem 0;
+      font-family: 'Crimson Text', serif;
+      font-size: 1.15rem;
+      color: var(--dark);
+    }
+    .hours-table td:first-child {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--brown);
+      width: 40%;
+    }
+    .hours-table .closed {
+      color: var(--terracotta);
+      font-style: italic;
+      opacity: 0.7;
+    }
+    .hours-table .open { color: var(--brown); font-weight: 600; }
+    .location-map-wrap {
+      position: relative;
+    }
+    .location-map-wrap a {
+      display: block;
+      position: relative;
+      overflow: hidden;
+    }
+    .location-map-wrap a img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      display: block;
+      filter: sepia(20%) saturate(0.9);
+      transition: filter 0.3s;
+    }
+    .location-map-wrap a:hover img { filter: sepia(0%) saturate(1); }
+    .location-map-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(46,26,14,0.85));
+      padding: 2rem 1.5rem 1.5rem;
+    }
+    .location-address {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: var(--parchment);
+      margin-bottom: 0.4rem;
+    }
+    .location-map-cta {
+      font-family: 'Crimson Text', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--tan);
+    }
+    .contact-block {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Crimson Text', serif;
+      font-size: 1.1rem;
+      color: var(--dark);
+    }
+    .contact-item a {
+      color: var(--terracotta);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-item a:hover { color: var(--rust); }
+    .contact-item-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--terracotta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-item-icon svg { color: white; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      border-top: 3px solid var(--terracotta);
+      padding: 3rem 1.5rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(212,169,106,0.2);
+      margin-bottom: 2rem;
+    }
+    .footer-brand img {
+      height: 52px;
+      width: auto;
+      margin-bottom: 1rem;
+      filter: brightness(0.9);
+    }
+    .footer-brand p {
+      font-family: 'Crimson Text', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(253,246,238,0.6);
+      line-height: 1.7;
+      max-width: 260px;
+    }
+    .footer-tagline {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--tan);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .footer-col-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--tan);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      font-family: 'Crimson Text', serif;
+      font-size: 1rem;
+      color: rgba(253,246,238,0.65);
+      padding: 0.3rem 0;
+      line-height: 1.5;
+    }
+    .footer-col ul li a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--tan); }
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(212,169,106,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--tan);
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .footer-social a:hover {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: white;
+    }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy {
+      font-family: 'Crimson Text', serif;
+      font-size: 0.9rem;
+      color: rgba(253,246,238,0.35);
+    }
+    .footer-bottom-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .footer-bottom-links a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(253,246,238,0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-bottom-links a:hover { color: var(--tan); }
+
+    /* ─── FLOATING PHONE BUTTON (mobile) ─── */
+    .float-phone {
+      display: none;
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 900;
+      background: var(--terracotta);
+      color: white;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(193,68,14,0.5);
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .float-phone:hover { background: var(--rust); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .about-inner,
+      .location-inner,
+      .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-images { margin-bottom: 1.5rem; }
+      .about-img-badge { right: 0; bottom: -1rem; }
+      .order-steps { grid-template-columns: 1fr; }
+      .order-step::after { display: none; }
+      .truck-strip { grid-template-columns: 1fr 1fr; height: 260px; }
+      .truck-strip img:last-child { display: none; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+      .float-phone { display: flex; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-free { flex-direction: column; }
+      .menu-free-imgs { justify-content: center; }
+      .reviews-accent-overlay { padding: 1.5rem; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .order-cta { flex-direction: column; align-items: flex-start; }
+      .truck-strip { height: 200px; grid-template-columns: 1fr; }
+      .truck-strip img:not(:first-child) { display: none; }
+      .intro-strip { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="https://www.etnogrill.com/logo3.webp" alt="Etno Grill" />
+        <div class="nav-logo-text">
+          Etno Grill
+          <span>Authentic Bosnian Grill</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#order">Order</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#location">Find Us</a></li>
+        <li><a href="tel:+19044421304" class="nav-cta">Call Now</a></li>
+      </ul>
+      <div class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="mobile-menu">
+      <a href="#menu" onclick="this.closest('.mobile-menu').classList.remove('open')">Menu</a>
+      <a href="#about" onclick="this.closest('.mobile-menu').classList.remove('open')">Our Story</a>
+      <a href="#order" onclick="this.closest('.mobile-menu').classList.remove('open')">How to Order</a>
+      <a href="#reviews" onclick="this.closest('.mobile-menu').classList.remove('open')">Reviews</a>
+      <a href="#location" onclick="this.closest('.mobile-menu').classList.remove('open')">Find Us</a>
+      <a href="tel:+19044421304" style="color: var(--tan) !important;">&#128222; (904) 442-1304</a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" id="home">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Jacksonville, Florida &mdash; Food Truck</p>
+      <h1 class="hero-title">
+        Etno
+        <br/>Grill
+        <em>Authentic Bosnian</em>
+      </h1>
+      <div class="hero-rule"></div>
+      <p class="hero-tagline">"Perfection Takes Patience"</p>
+      <div class="hero-badges">
+        <span class="hero-badge">Hand-Formed Ćevapi</span>
+        <div class="hero-badge-dot"></div>
+        <span class="hero-badge">Charcoal Grilled</span>
+        <div class="hero-badge-dot"></div>
+        <span class="hero-badge">Free Kajmak &amp; Ajvar</span>
+      </div>
+      <a href="#menu" class="hero-btn">View Our Menu</a>
+    </div>
+    <a href="#menu" class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </a>
+  </section>
+
+  <!-- ─── INTRO STRIP ─── -->
+  <div class="intro-strip">
+    <div class="intro-strip-item">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+      Premium Beef
+    </div>
+    <div class="intro-strip-item">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      15–20 Min Ready
+    </div>
+    <div class="intro-strip-item">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      5050 Sunbeam Rd
+    </div>
+    <div class="intro-strip-item">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      (904) 442-1304
+    </div>
+    <div class="intro-strip-item">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Mon, Wed, Fri–Sat
+    </div>
+  </div>
+
+  <!-- ─── MENU ─── -->
+  <section id="menu">
+    <span class="section-label">The Menu</span>
+    <h2 class="section-title">Straight From The Grill</h2>
+    <p class="section-subtitle">Hand-formed, fire-kissed, and served the way it's meant to be</p>
+    <div class="divider"><span class="divider-icon">&#10022;</span></div>
+
+    <div class="menu-grid">
+
+      <!-- Cevapi -->
+      <article class="menu-card">
+        <div class="menu-card-img-wrap">
+          <img class="menu-card-img" src="https://www.etnogrill.com/cedvapi2.webp" alt="Ćevapi" loading="lazy" />
+          <div class="menu-card-badge">$15</div>
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-name">Ćevapi</h3>
+          <p class="menu-card-desc">Skinless minced beef, 10 pieces. Grilled to perfection in soft flatbread with ajvar, kajmak, and onion. The dish that started it all.</p>
+        </div>
+      </article>
+
+      <!-- Sis-Cevapi -->
+      <article class="menu-card">
+        <div class="menu-card-img-wrap">
+          <img class="menu-card-img" src="https://www.etnogrill.com/sis-cevap.webp" alt="Šiš-Ćevapi" loading="lazy" />
+          <div class="menu-card-badge">$14</div>
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-name">Šiš-Ćevapi</h3>
+          <p class="menu-card-desc">3 pieces on wooden sticks with spicy ajvar, kajmak, onion, and spicy peppers. Bold, smoky, and unforgettable.</p>
+        </div>
+      </article>
+
+      <!-- Burger -->
+      <article class="menu-card">
+        <div class="menu-card-img-wrap">
+          <img class="menu-card-img" src="https://www.etnogrill.com/burger.webp" alt="Etno Burger" loading="lazy" />
+          <div class="menu-card-badge">$13</div>
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-name">Burger — Etno Style</h3>
+          <p class="menu-card-desc">Minced beef patty in soft flatbread with ajvar, kajmak, onion, butter lettuce, and tomato. A Balkan twist on a classic.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Free sides -->
+    <div class="menu-free">
+      <div class="menu-free-imgs">
+        <img src="https://www.etnogrill.com/kajmak.webp" alt="Kajmak" />
+        <img src="https://www.etnogrill.com/ajvar.webp" alt="Ajvar" />
+      </div>
+      <div class="menu-free-text">
+        <span class="menu-free-label">Complimentary with every order</span>
+        <p class="menu-free-title">Kajmak &amp; Ajvar</p>
+        <p class="menu-free-desc">The heart of every Bosnian meal — creamy clotted kajmak and smoky roasted red pepper ajvar. Made the old-world way. Always free.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TRUCK GALLERY STRIP ─── -->
+  <div class="truck-strip">
+    <img src="https://www.etnogrill.com/foodtruck.webp" alt="Etno Grill Food Truck" loading="lazy" />
+    <img src="https://www.etnogrill.com/truck2.webp" alt="Etno Grill Truck" loading="lazy" />
+    <img src="https://www.etnogrill.com/menu.webp" alt="Etno Grill Menu Board" loading="lazy" />
+    <div class="truck-strip-overlay"></div>
+  </div>
+
+  <!-- ─── ABOUT ─── -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-images">
+        <img class="about-img-main" src="https://www.etnogrill.com/group.webp" alt="The Etno Grill Team" loading="lazy" />
+        <img class="about-img-sub" src="https://www.etnogrill.com/cevapi3.webp" alt="Ćevapi Close Up" loading="lazy" />
+        <img class="about-img-sub" src="https://www.etnogrill.com/foodtruck.webp" alt="Etno Grill Truck" loading="lazy" />
+        <div class="about-img-badge">
+          <strong>100%</strong>
+          Real<br/>Bosnian
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title" style="text-align:left;">Brought From Bosnia.<br/>Built For Jacksonville.</h2>
+        <div class="divider" style="justify-content:flex-start;margin-left:0;max-width:200px;">
+          <span class="divider-icon">&#10022;</span>
+        </div>
+        <p class="about-body">
+          We grew up on the <em>real thing</em> — ćevapi grilled over charcoal in the streets of Bosnia, šiš-ćevapi spiced to perfection, with our free servings of kajmak and ajvar. We brought those recipes to Jacksonville because this city deserves real Bosnian grill food, not a watered-down version.
+        </p>
+        <p class="about-body">
+          Every sausage is <em>hand-formed from premium beef</em> with a complimentary side of ajvar and kajmak. Because that's how it's done back home. That's how it'll always be done here.
+        </p>
+        <div class="about-stats">
+          <div class="about-stat">
+            <div class="about-stat-num">100%</div>
+            <div class="about-stat-label">Premium beef, always</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">Free</div>
+            <div class="about-stat-label">Kajmak &amp; Ajvar included</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">15–20</div>
+            <div class="about-stat-label">Minutes fresh off grill</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW TO ORDER ─── -->
+  <section id="order">
+    <div class="order-inner">
+      <span class="section-label">How It Works</span>
+      <h2 class="section-title">Phone Order. Fresh Pickup.</h2>
+      <p class="section-subtitle">We keep it simple. You call, we grill, you collect.</p>
+      <div class="divider"><span class="divider-icon">&#10022;</span></div>
+
+      <div class="order-steps">
+        <div class="order-step">
+          <div class="order-step-num">01</div>
+          <span class="order-step-icon">&#128222;</span>
+          <h3 class="order-step-title">Call Us</h3>
+          <p class="order-step-desc">(904) 442-1304 &mdash; we're ready to take your order during business hours.</p>
+        </div>
+        <div class="order-step">
+          <div class="order-step-num">02</div>
+          <span class="order-step-icon">&#128203;</span>
+          <h3 class="order-step-title">Place Your Order</h3>
+          <p class="order-step-desc">Pick from the menu. We'll tell you when it'll be ready. Usually 15–20 minutes.</p>
+        </div>
+        <div class="order-step">
+          <div class="order-step-num">03</div>
+          <span class="order-step-icon">&#127859;</span>
+          <h3 class="order-step-title">Pick It Up Fresh</h3>
+          <p class="order-step-desc">Come grab it fresh off the grill at 5050 Sunbeam Rd, Jacksonville.</p>
+        </div>
+      </div>
+
+      <div class="order-cta">
+        <div class="order-cta-text">
+          Ready to order? Give us a call.
+          <span>Mon, Wed, Fri &amp; Sat &nbsp;|&nbsp; 11 AM – 7 PM</span>
+        </div>
+        <a href="tel:+19044421304" class="order-phone-btn">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          (904) 442-1304
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── REVIEWS ─── -->
+  <section id="reviews">
+    <span class="section-label">What People Say</span>
+    <h2 class="section-title">Straight From The Table</h2>
+    <p class="section-subtitle">Real people. Real Bosnian food. Real reactions.</p>
+    <div class="divider"><span class="divider-icon">&#10022;</span></div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+        <div class="review-rule"></div>
+        <p class="review-body">"Best Ćevapi in town!! Authentic Bosnian flavor right here in Jacksonville."</p>
+        <span class="review-author">— Amira K.</span>
+      </div>
+      <div class="review-card">
+        <div class="review-stars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+        <div class="review-rule"></div>
+        <p class="review-body">"Everyone keeps telling me this is the real deal. Now I see why — you can taste the difference immediately."</p>
+        <span class="review-author">— Haris M.</span>
+      </div>
+      <div class="review-card">
+        <div class="review-stars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+        <div class="review-rule"></div>
+        <p class="review-body">"Drove 45 minutes for these ćevapi. Worth every mile. The kajmak is incredible."</p>
+        <span class="review-author">— Mike R.</span>
+      </div>
+    </div>
+
+    <div class="reviews-accent">
+      <img src="https://www.etnogrill.com/cevapi%20background.webp" alt="Bosnian Grill Background" loading="lazy" />
+      <div class="reviews-accent-overlay">
+        <div class="reviews-accent-quote">
+          <p>"This city deserves real Bosnian grill food — not a watered-down version."</p>
+          <cite>— The Etno Grill Team</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── LOCATION / HOURS ─── -->
+  <section id="location">
+    <span class="section-label">Find Us</span>
+    <h2 class="section-title">We'll Be At The Truck</h2>
+    <p class="section-subtitle">Come hungry. Leave happy.</p>
+    <div class="divider"><span class="divider-icon">&#10022;</span></div>
+
+    <div class="location-inner">
+      <!-- Hours + Contact -->
+      <div>
+        <h3 style="font-family:'Cinzel',serif;font-size:1rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--terracotta);margin-bottom:0.5rem;">Hours</h3>
+        <table class="hours-table">
+          <tbody>
+            <tr><td>Monday</td><td class="open">11 AM – 7 PM</td></tr>
+            <tr><td>Tuesday</td><td class="closed">Closed</td></tr>
+            <tr><td>Wednesday</td><td class="open">11 AM – 7 PM</td></tr>
+            <tr><td>Thursday</td><td class="closed">Closed</td></tr>
+            <tr><td>Friday</td><td class="open">11 AM – 7 PM</td></tr>
+            <tr><td>Saturday</td><td class="open">11 AM – 7 PM</td></tr>
+            <tr><td>Sunday</td><td class="closed">Closed</td></tr>
+          </tbody>
+        </table>
+
+        <div class="contact-block">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <a href="tel:+19044421304">(904) 442-1304</a>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <a href="mailto:etnogrilljax@gmail.com">etnogrilljax@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <a href="https://maps.google.com/?q=5050+Sunbeam+Rd+Jacksonville+FL+32257" target="_blank" rel="noopener">5050 Sunbeam Rd, Jacksonville, FL 32257</a>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </div>
+            <a href="https://instagram.com/etno_grill" target="_blank" rel="noopener">@etno_grill</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Image -->
+      <div class="location-map-wrap">
+        <a href="https://maps.google.com/?q=5050+Sunbeam+Rd+Jacksonville+FL+32257" target="_blank" rel="noopener">
+          <img
+            src="https://www.etnogrill.com/truck2.webp"
+            alt="Etno Grill Food Truck Location"
+            loading="lazy"
+          />
+          <div class="location-map-overlay">
+            <p class="location-address">5050 Sunbeam Rd, Jacksonville, FL 32257</p>
+            <p class="location-map-cta">Click to open in Google Maps &rarr;</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="https://www.etnogrill.com/logo3.webp" alt="Etno Grill" />
+        <span class="footer-tagline">"Perfection Takes Patience"</span>
+        <p>Authentic Bosnian grill food in the heart of Jacksonville, FL. Hand-formed ćevapi, grilled over fire, served with love and a side of kajmak.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/etno_grill" target="_blank" rel="noopener" title="Instagram">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="tel:+19044421304" title="Call Us">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </a>
+          <a href="mailto:etnogrilljax@gmail.com" title="Email">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Quick Links</p>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#order">How to Order</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#location">Find Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">Hours</p>
+        <ul>
+          <li>Monday &nbsp;&nbsp; 11 AM – 7 PM</li>
+          <li>Tuesday &nbsp; Closed</li>
+          <li>Wednesday &nbsp; 11 AM – 7 PM</li>
+          <li>Thursday &nbsp; Closed</li>
+          <li>Friday &nbsp;&nbsp; 11 AM – 7 PM</li>
+          <li>Saturday &nbsp; 11 AM – 7 PM</li>
+          <li>Sunday &nbsp;&nbsp; Closed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 Etno Grill &mdash; Jacksonville, FL. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="https://instagram.com/etno_grill" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:etnogrilljax@gmail.com">Contact</a>
+        <a href="https://maps.google.com/?q=5050+Sunbeam+Rd+Jacksonville+FL+32257" target="_blank" rel="noopener">Directions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── FLOATING PHONE BUTTON ─── -->
+  <a href="tel:+19044421304" class="float-phone" title="Call Etno Grill">
+    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+  </a>
+
+  <script>
+    // Hero bg subtle zoom on load
+    window.addEventListener('load', () => {
+      const bg = document.getElementById('heroBg');
+      if (bg) {
+        bg.style.backgroundImage = "url('https://www.etnogrill.com/Cevapi.webp')";
+        setTimeout(() => bg.classList.add('loaded'), 100);
+      }
+    });
+
+    // Sticky nav shadow on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) {
+        nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.4)';
+      } else {
+        nav.style.boxShadow = 'none';
+      }
+    });
+
+    // Smooth scroll polyfill for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Scroll reveal — simple fade-in on scroll
+    const revealEls = document.querySelectorAll('.menu-card, .review-card, .order-step, .about-stat');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealEls.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
